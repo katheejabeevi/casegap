@@ -1,0 +1,27 @@
+{
+  "name": "casegap",
+  "version": "0.4.0",
+  "description": "Compares a new case about sexual violence with similar past judgments: what was missing when they failed, and what helped when they succeeded.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "casegap": "bin/casegap.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/demo.js",
+    "build:web": "node scripts/build-web.js",
+    "verify:quotes": "python3 scripts/verify-quotes.py"
+  },
+  "dependencies": {
+    "@iqidis/blackboard-mcp": "0.2.4",
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "pdfjs-dist": "^6.5.438"
+  }
+}

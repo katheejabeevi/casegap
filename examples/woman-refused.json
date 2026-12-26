@@ -1,0 +1,8 @@
+{
+  "about": "Invented case. Not a real person.",
+  "person": "woman",
+  "answers": {
+    "fir": "no", "prompt": "yes", "officer": "no", "copy": "no", "place": "unsure", "adult": "yes",
+    "medical": "yes", "hospital": "no", "accused": "skip", "magistrate": "skip", "aid": "no", "investigation": "skip"
+  }
+}

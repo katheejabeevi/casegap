@@ -1,0 +1,8 @@
+{
+  "about": "Invented case. Not a real person.",
+  "person": "child",
+  "answers": {"fir": "yes", "prompt": "no", "copy": "yes", "cwc": "no", "officer": "yes", "adult": "yes", "away": "yes", "medical": "late", "doctor": "yes", "accused": "unsure", "magistrate": "no", "aid": "no", "investigation": "skip"},
+  "story": "It was a neighbour. He said he would hurt the family if she told anyone. She was scared, so she told her aunt after nearly three weeks and they went to the police. The doctor found no injuries. The two families already had a quarrel about land.",
+  "facts": ["known", "threat", "delay", "noinjury"],
+  "evidence": {"delay": "no", "account": "yes", "told": "yes", "medical": "yes", "lab": "no", "age": "yes", "identity": "yes", "support": "unsure", "witnesses": "no", "dispute": "yes"}
+}
