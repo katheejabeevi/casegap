@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CaseGap</title>
-<meta name="claude:search" content="CaseGap: for new cases of sexual violence against women and children in India. Upload the FIR and tell what happened. It finds similar Supreme Court cases and shows what was missing when they failed and what helped when they succeeded.">
+<meta name="claude:search" content="CaseGap: for new cases of sexual violence against women and children in India. Tell it what happened. It finds similar Supreme Court cases, why they failed or succeeded, and what that means for yours.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f6f7,#0f181c);--card:light-dark(#fff,#17242a);--ink:light-dark(#13272e,#e6eff1);--soft:light-dark(#4b626a,#a3b8bf);--line:light-dark(#cbd8dc,#33474f);
 --main:light-dark(#0b5a66,#7fd0dc);--onmain:light-dark(#fff,#08262c);--red:light-dark(#a62b1f,#ff9d90);--amber:light-dark(#7d5200,#f0bd62);--blue:light-dark(#2d4f93,#a9c1ff);--green:light-dark(#1d6a3c,#86d9a5)}
@@ -72,14 +72,15 @@ footer{margin:44px 0 28px;padding-top:16px;border-top:1px solid var(--line);font
 <main class="in">
 
 <section data-view="start">
-<h1 tabindex="-1">Learn why similar cases failed. Build on what helped others succeed.</h1>
-<p class="big">Upload the FIR and tell what happened. CaseGap finds similar Supreme Court cases and compares them with yours, so you can fix the gaps early and use the strengths.</p>
+<h1 tabindex="-1">Justice should not fail because of a mistake courts have seen before.</h1>
+<p class="big">No lawyer can remember every past case. Tell CaseGap what happened. It finds similar cases, why they failed or succeeded, and what that means for yours.</p>
 <div class="box" id="drop">
 <label class="file">Choose the FIR<input type="file" id="file" multiple accept=".pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
 <p id="fileNote" role="status"></p>
 <p class="soft">Read on your device and not sent to anyone. Typed PDF, Word or text in English. No scans or photos yet.</p>
 </div>
 <div class="acts"><button id="example" type="button">Try an invented FIR</button><button id="noPaper" type="button">I have no paper</button></div>
+<p class="soft">It compares with <span id="compared"></span> Supreme Court cases so far, not every past case.</p>
 </section>
 
 <section data-view="who" hidden>
@@ -127,7 +128,8 @@ footer{margin:44px 0 28px;padding-top:16px;border-top:1px solid var(--line);font
 
 <section data-view="result" hidden>
 <p class="step" id="resultStep">Step 2 of 2: past cases</p>
-<h2 tabindex="-1">How your case compares</h2>
+<h2 id="resultTitle" tabindex="-1"></h2>
+<p id="resultLine"></p>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div id="panels"></div>
 <div class="acts"><button id="copy" type="button">Copy the list</button><button type="button" id="change">Change answers</button></div>
@@ -333,8 +335,11 @@ function drawWider(c) {
 const RANK = { gap: 0, missing: 1, late: 2, "find out": 3 };
 
 function showResult(tab = "fix") {
-  const { strengths, gaps, missing, failed, succeeded, wider, unknown } = examine();
+  const { strengths, gaps, missing, lostBefore, failed, succeeded, wider, unknown } = examine();
   const fix = [...gaps.map((g) => [g, drawPoint]), ...missing.map((g) => [g, drawStep])].sort((a, b) => RANK[a[0].status] - RANK[b[0].status]).map(([g, draw]) => draw(g));
+  $("resultTitle").textContent = lostBefore ? "A case like this was lost before. Don't lose this one the same way." : "How your case compares";
+  $("resultLine").textContent = lostBefore ? "See what went wrong then, what worked in others, and where your case stands today." : "";
+  $("resultLine").hidden = !lostBefore;
   const some = (cards, text) => (cards.length ? cards : [make("p", { className: "box", textContent: text })]);
   const firstFew = (cards) => (cards.length > 5 ? [...cards.slice(0, 4), make("details", {}, make("summary", { textContent: `See ${cards.length - 4} more` }), ...cards.slice(4))] : cards);
   const similar = [...failed.slice(0, 2), ...succeeded.slice(0, 2)].map(drawCase);
@@ -343,7 +348,7 @@ function showResult(tab = "fix") {
   const ask = make("button", { className: "go", type: "button", textContent: "Answer these" });
   ask.addEventListener("click", () => startQuestions());
   const parts = {
-    fix: ["Gaps", fix.length, [say("What went wrong when similar cases failed, and where yours stands. A gap does not mean the case is lost."), ...some(firstFew(fix), "No gaps in the answers so far.")]],
+    fix: ["Gaps", fix.length, [say(`${lostBefore ? "" : "What went wrong when similar cases failed, and where yours stands. "}A gap does not mean the case is lost.`), ...some(firstFew(fix), "No gaps in the answers so far.")]],
     strong: ["Strengths", strengths.length, [say("What helped similar cases succeed, and is in yours too."), ...some(strengths.map(drawPoint), "No strengths in the answers so far. Add what you know.")]],
     cases: ["Similar", similar.length + others.length, [
       ...(similar.length ? [say("The closest cases first. A similar case does not mean the same result.")] : []),
@@ -468,6 +473,7 @@ $("leave").addEventListener("click", () => {
   document.body.replaceChildren();
   if (window.top === window) location.replace("https://www.google.com/");
 });
+$("compared").textContent = Object.values(CASES).filter((c) => c.factors).length;
 $("count").textContent = Object.keys(CASES).length;
 $("widecount").textContent = WIDER.length;
 </script>

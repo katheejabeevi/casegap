@@ -113,6 +113,13 @@ test("the story can fill in answers too, for the person the user chose", () => {
   assert.deepEqual(answersOf(told.evidence), { told: "yes", lab: "no" });
 });
 
+test("a case is only called lost before when a failed one is really close", () => {
+  assert.equal(compare({ person: "child", facts: ["known", "delay"] }).lostBefore, true);
+  assert.equal(compare({ person: "child", facts: ["known"] }).lostBefore, false);
+  assert.equal(compare({ person: "child", facts: ["group", "changed"] }).lostBefore, false); // only a woman's case shares both
+  assert.equal(compare({ person: "woman" }).lostBefore, false);
+});
+
 test("questions fit the case", () => {
   const ids = (person, facts) => pointsFor(person, facts).map((p) => p.id);
   assert.ok(ids("child", []).includes("age") && !ids("woman", []).includes("age"));

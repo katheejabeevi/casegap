@@ -1,6 +1,6 @@
 {
   "name": "casegap",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Compares a new case about sexual violence with similar past judgments: what was missing when they failed, and what helped when they succeeded.",
   "type": "module",
   "license": "MIT",

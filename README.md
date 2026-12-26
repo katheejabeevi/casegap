@@ -1,8 +1,10 @@
 # CaseGap
 
-**Learn why similar cases failed. Build on what helped others succeed.**
+**Justice should not fail because of a mistake courts have seen before.**
 
-CaseGap is for lawyers, families and NGOs in India in the first days of a case about sexual violence against a child or a woman. Upload the FIR and tell what happened. CaseGap finds similar Supreme Court cases and compares them with yours, so you can fix the gaps early and use the strengths.
+No lawyer can remember every past case. Upload the FIR and tell CaseGap what happened. It finds similar Supreme Court cases, why they failed or succeeded, and what that means for yours.
+
+It is for lawyers, families and NGOs in India, in the first days of a case about sexual violence against a child or a woman. It compares with 34 Supreme Court cases so far, not every past case.
 
 - **Gaps:** what was missed when similar cases failed, and where your case stands on the same point.
 - **Strengths:** what helped similar cases succeed, and is in your case too.
@@ -10,6 +12,8 @@ CaseGap is for lawyers, families and NGOs in India in the first days of a case a
 - **Legal steps:** what is missing or late, and what to ask for next.
 
 CaseGap shows a short summary of the FIR first, with the line each answer came from. It asks only about what the paper and your words leave out. You can also start without a paper.
+
+A case like this may have been lost before. CaseGap is there so this one isn't lost the same way.
 
 It never gives a chance of winning. A similar case does not mean the same result.
 

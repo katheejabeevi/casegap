@@ -46,6 +46,8 @@ export function compare({ person, facts = [], evidence = {} }) {
   const wider = facts.length ? rank(WIDER, person, facts).filter((c) => c.shared.length) : [];
   return {
     strengths, gaps,
+    // "A case like this was lost before" is only said when a failed case is about the same kind of person and shares two facts.
+    lostBefore: similar.some((c) => c.result === "failed" && c.person === person && c.shared.length >= 2),
     failed: similar.filter((c) => c.result === "failed").slice(0, 3),
     succeeded: similar.filter((c) => c.result === "succeeded").slice(0, 3),
     wider: wider.slice(0, 12), widerCount: wider.length,
