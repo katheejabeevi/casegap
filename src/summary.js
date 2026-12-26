@@ -32,10 +32,10 @@ const STEP_TEXT = {
   investigation: { no: "The investigation is still open after two months." },
 };
 
-export function summarise({ person, years, dates, answers, evidence, facts }) {
+export function summarise({ person, years, dates, answers, evidence, facts, source = "This paper reports" }) {
   const who = person === "child" ? "a child" : person === "woman" ? "a woman" : "a person";
   const age = years !== null && (person === "child") === (years < 18) ? `, aged ${years}` : "";
-  const story = [`This paper reports a sexual offence against ${who}${age}.`];
+  const story = [`${source} a sexual offence against ${who}${age}.`];
   if (dates.happened) story.push(`It says this happened on ${longDate(dates.happened)}.`);
   if (dates.reported) {
     const gap = { 0: "the same day", 1: "the next day" }[dates.days] ?? (dates.days ? `${dates.days} days later` : "");
@@ -45,7 +45,7 @@ export function summarise({ person, years, dates, answers, evidence, facts }) {
   const told = evidence.told?.answer === "yes" && evidence.told.line.match(TOLD);
   const pick = (texts, found) => Object.entries(texts).flatMap(([id, t]) => t[found[id]?.answer] ?? []);
   const points = [
-    ...facts.flatMap((f) => FACT_TEXT[f.id] ?? []),
+    ...facts.flatMap((f) => FACT_TEXT[f.id] ?? (f.id === "delay" && !dates.days ? "It was reported late." : [])),
     ...(told ? [`${/^[aeiou]/i.test(told[1]) ? "An" : "A"} ${told[1].toLowerCase()} was told about it.`] : []),
     ...pick(EVIDENCE_TEXT, evidence),
     ...pick(STEP_TEXT, answers),

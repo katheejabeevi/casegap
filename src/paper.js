@@ -83,7 +83,8 @@ function dateNear(lines, words) {
 // Printed words on the standard FIR form are not part of what happened.
 const FORM_WORDS = /details of known ?\/ ?suspected ?\/ ?unknown accused[^:]*:?|reasons? for delay in reporting[^:]*:?|type of information[^:]*:?/gi;
 
-export function readPaper(text) {
+// known.person: the child/woman choice, when the user already made it.
+export function readPaper(text, known = {}) {
   const lines = toLines(text);
   const answers = {};
   const evidence = {};
@@ -94,8 +95,8 @@ export function readPaper(text) {
   const age = [...whole.matchAll(/\bage(?:d)?\s*:?\s*(?:about )?(\d{1,2})\b|\b(\d{1,2}) years? old\b/gi)]
     .find((m) => !/\baccused\b[^.\n]{0,50}$/i.test(whole.slice(Math.max(0, m.index - 60), m.index)));
   const years = age ? +(age[1] ?? age[2]) : null;
-  const person = /\bpocso\b|protection of children from sexual/i.test(whole) || (years !== null && years < 18) ? "child"
-    : years !== null || /\b(?:woman|she|her)\b/i.test(whole) ? "woman" : null;
+  const person = known.person ?? (/\bpocso\b|protection of children from sexual/i.test(whole) || (years !== null && years < 18) ? "child"
+    : years !== null || /\b(?:woman|she|her)\b/i.test(whole) ? "woman" : null);
 
   const happened = dateNear(lines, /\b(?:occurrence of offence|date of (?:the )?(?:incident|occurrence|offence)|(?:incident|offence|occurrence) (?:happened|took place|occurred))\b/i);
   const reported = dateNear(lines, /\binformation received at\b|\bf\.?i\.?r\.? (?:is |was )?(?:registered|lodged)\b|\breports? the matter\b|\bdate of (?:the )?f\.?i\.?r\b|\bf\.?i\.?r\.? no\b/i);

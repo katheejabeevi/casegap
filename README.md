@@ -1,11 +1,15 @@
 # CaseGap
 
-CaseGap helps lawyers, families and NGOs in India in the first days of a case about sexual violence against a child or a woman. You start with a case paper, such as the FIR. CaseGap reads it, shows a short plain summary, fills in what it finds with the line it came from, and asks only about the rest. You can also answer everything yourself. It compares the new case with past Supreme Court cases and shows:
+**Learn why similar cases failed. Build on what helped others succeed.**
 
-1. **gaps**: what is missing, and similar cases that failed because of it,
-2. **strengths**: what you already have, and similar cases where it helped,
-3. the closest past cases that failed and that succeeded, with the court's own words and a link,
-4. which legal steps are missing or late, and what to ask for next.
+CaseGap is for lawyers, families and NGOs in India in the first days of a case about sexual violence against a child or a woman. Upload the FIR and tell what happened. CaseGap finds similar Supreme Court cases and compares them with yours, so you can fix the gaps early and use the strengths.
+
+- **Gaps:** what was missed when similar cases failed, and where your case stands on the same point.
+- **Strengths:** what helped similar cases succeed, and is in your case too.
+- **Similar cases:** the closest ones that failed and that succeeded, side by side with yours, with the court's own words and a link.
+- **Legal steps:** what is missing or late, and what to ask for next.
+
+CaseGap shows a short summary of the FIR first, with the line each answer came from. It asks only about what the paper and your words leave out. You can also start without a paper.
 
 It never gives a chance of winning. A similar case does not mean the same result.
 

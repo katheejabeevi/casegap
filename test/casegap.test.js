@@ -103,6 +103,16 @@ test("a good answer is a strength, and an old dispute is a gap", () => {
   assert.ok(compare({ person: "woman", evidence: { dispute: "no" } }).strengths.some((s) => s.id === "dispute"));
 });
 
+test("every point can say how the new case stands", () => {
+  for (const p of POINTS) for (const answer of ["yes", "no", "unsure"]) assert.ok(p.yours[answer], `${p.id}.${answer}`);
+});
+
+test("the story can fill in answers too, for the person the user chose", () => {
+  const told = readPaper("She told her mother. The samples were not sent to the lab.", { person: "child" });
+  assert.equal(told.person, "child");
+  assert.deepEqual(answersOf(told.evidence), { told: "yes", lab: "no" });
+});
+
 test("questions fit the case", () => {
   const ids = (person, facts) => pointsFor(person, facts).map((p) => p.id);
   assert.ok(ids("child", []).includes("age") && !ids("woman", []).includes("age"));

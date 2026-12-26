@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CaseGap</title>
-<meta name="claude:search" content="CaseGap: for new cases of sexual violence against women and children in India. Answer a checklist and tell what happened. It finds similar Supreme Court cases and shows what was missing when they failed and what helped when they succeeded.">
+<meta name="claude:search" content="CaseGap: for new cases of sexual violence against women and children in India. Upload the FIR and tell what happened. It finds similar Supreme Court cases and shows what was missing when they failed and what helped when they succeeded.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f6f7,#0f181c);--card:light-dark(#fff,#17242a);--ink:light-dark(#13272e,#e6eff1);--soft:light-dark(#4b626a,#a3b8bf);--line:light-dark(#cbd8dc,#33474f);
 --main:light-dark(#0b5a66,#7fd0dc);--onmain:light-dark(#fff,#08262c);--red:light-dark(#a62b1f,#ff9d90);--amber:light-dark(#7d5200,#f0bd62);--blue:light-dark(#2d4f93,#a9c1ff);--green:light-dark(#1d6a3c,#86d9a5)}
@@ -19,11 +19,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Not
 .numbers{position:absolute;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 18px;margin:0;list-style:none}.numbers li{padding:9px 0}
 main{min-height:70vh}
 h1,h2{line-height:1.2;letter-spacing:-.01em;text-wrap:balance;outline:none}
-h1{font-size:clamp(29px,7vw,40px);margin:40px 0 12px}h2{font-size:27px;margin:32px 0 10px}h3{font-size:18px;line-height:1.35;margin:0}
+h1{font-size:clamp(28px,6.6vw,38px);margin:40px 0 12px}h2{font-size:27px;margin:32px 0 10px}h3{font-size:18px;line-height:1.35;margin:0}
 p{margin:0 0 12px}.soft{color:var(--soft);font-size:15.5px}
 button,.file{font:inherit;font-weight:600;font-size:16px;line-height:1.25;min-height:46px;padding:10px 18px;border-radius:9px;border:1px solid var(--main);background:var(--card);color:var(--main);cursor:pointer}
 button.go,.file{background:var(--main);color:var(--onmain)}
-button.text{border-color:transparent;background:none;padding-left:0;padding-right:0;text-decoration:underline;text-underline-offset:3px}
+#questions{margin-right:20px}button.text{border-color:transparent;background:none;padding-left:0;padding-right:0;text-decoration:underline;text-underline-offset:3px}
 .file{display:inline-flex;align-items:center;font-size:18px;min-height:54px;padding:12px 26px}
 #file{position:absolute;opacity:0;width:1px;height:1px}
 .acts{display:flex;flex-wrap:wrap;gap:10px 14px;margin:20px 0}
@@ -51,6 +51,8 @@ details.card>summary::after{content:"+";position:absolute;right:18px;top:11px;fo
 .card .in2{padding:0 18px 16px}.card small{display:block;font-weight:400;font-size:15px;color:var(--soft);margin-top:3px}
 .tag{font-weight:700;font-size:14.5px;display:block}.missing,.hurt,.weak{color:var(--red)}.late{color:var(--amber)}.find{color:var(--blue)}.survived,.good{color:var(--green)}.enforced{color:var(--main)}
 .say{border-left:4px solid var(--main);padding:2px 0 2px 14px;margin:0 0 14px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}.versus div{border-radius:10px;padding:10px 13px;background:var(--bg);font-size:16px;line-height:1.4}.versus b{display:block;font-size:14px;color:var(--soft)}.versus .ours{border:1px solid var(--main)}
+@media(max-width:480px){.versus{grid-template-columns:1fr;gap:6px}}
 .case{border-top:1px solid var(--line);padding:14px 0 2px}.case h4{font-size:16.5px;margin:2px 0 6px;line-height:1.35}.case p{font-size:16px;margin-bottom:8px}
 blockquote{margin:8px 0;color:var(--soft);font-size:16px}.from{color:var(--soft);font-size:15px}
 a{color:var(--main)}
@@ -70,13 +72,12 @@ footer{margin:44px 0 28px;padding-top:16px;border-top:1px solid var(--line);font
 <main class="in">
 
 <section data-view="start">
-<h1 tabindex="-1">See what past cases can teach yours</h1>
-<p class="big">Upload the FIR of a sexual violence case. See what is missing, what is strong, and what the Supreme Court did in similar cases.</p>
+<h1 tabindex="-1">Learn why similar cases failed. Build on what helped others succeed.</h1>
+<p class="big">Upload the FIR and tell what happened. CaseGap finds similar Supreme Court cases and compares them with yours, so you can fix the gaps early and use the strengths.</p>
 <div class="box" id="drop">
 <label class="file">Choose the FIR<input type="file" id="file" multiple accept=".pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
 <p id="fileNote" role="status"></p>
-<p class="soft">It is read on your device and not sent to anyone.</p>
-<p class="soft">Typed PDF, Word or text, in English. No scans or photos yet.</p>
+<p class="soft">Read on your device and not sent to anyone. Typed PDF, Word or text in English. No scans or photos yet.</p>
 </div>
 <div class="acts"><button id="example" type="button">Try an invented FIR</button><button id="noPaper" type="button">I have no paper</button></div>
 </section>
@@ -84,13 +85,13 @@ footer{margin:44px 0 28px;padding-top:16px;border-top:1px solid var(--line);font
 <section data-view="who" hidden>
 <h2 tabindex="-1">Who is the case about?</h2>
 <div class="acts"><button class="wide" type="button" data-person="child">A child under 18</button><button class="wide" type="button" data-person="woman">A woman, 18 or older</button></div>
-<p class="soft">This does not cover stalking, dowry or cruelty by a husband yet. For those, call 181 or 15100.</p>
+<p class="soft">For sexual violence cases. This does not cover stalking, dowry or cruelty by a husband yet. For those, call 181 or 15100.</p>
 <button class="text" type="button" data-go="start">Back</button>
 </section>
 
 <section data-view="story" hidden>
 <h2 tabindex="-1">What happened?</h2>
-<p>A few plain words are enough. Leave out names, and don't describe the abuse.</p>
+<p id="storyHelp"></p>
 <label for="story" class="soft">Your words stay on this page.</label>
 <textarea id="story" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="For example: It was a neighbour. He made threats, so she told her mother only after two weeks."></textarea>
 <div id="storyFacts"></div>
@@ -98,12 +99,13 @@ footer{margin:44px 0 28px;padding-top:16px;border-top:1px solid var(--line);font
 </section>
 
 <section data-view="case" hidden>
-<p class="step">Step 1 of 2</p>
+<p class="step">Step 1 of 2: your case</p>
 <h2 tabindex="-1">The case in short</h2>
 <div class="box"><p class="big" id="inShort"></p><ul class="points" id="points"></ul></div>
 <p class="soft" id="sumNote">Made only from the paper. We leave out names and details of the incident.</p>
 <div class="tally" id="tally"></div>
 <div class="acts"><button class="go" id="compare" type="button">Compare with past cases</button><button id="more" type="button"></button></div>
+<button class="text" id="questions" type="button"></button>
 <button class="text" id="check" type="button"></button>
 </section>
 
@@ -124,9 +126,8 @@ footer{margin:44px 0 28px;padding-top:16px;border-top:1px solid var(--line);font
 </section>
 
 <section data-view="result" hidden>
-<p class="step" id="resultStep">Step 2 of 2</p>
-<h2 tabindex="-1">What past cases show</h2>
-<p class="soft" id="lead"></p>
+<p class="step" id="resultStep">Step 2 of 2: past cases</p>
+<h2 tabindex="-1">How your case compares</h2>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div id="panels"></div>
 <div class="acts"><button id="copy" type="button">Copy the list</button><button type="button" id="change">Change answers</button></div>
@@ -175,12 +176,21 @@ function factList() {
   const read = state.paper?.facts.map((f) => f.id) ?? [];
   return FACTS.map((f) => f.id).filter((id) => state.facts.get(id) ?? (told.includes(id) || read.includes(id) || (id === "delay" && lateGiven())));
 }
+// The paper comes first. The user's own words fill in what it leaves out.
+function found() {
+  const { paper } = state;
+  const words = readPaper(state.story, { person: state.person });
+  const mark = (group, from) => Object.fromEntries(Object.entries(group).map(([id, x]) => [id, { ...x, from }]));
+  const join = (group) => ({ ...mark(words[group], "your words"), ...mark(paper?.[group] ?? {}, "the paper") });
+  return { years: paper?.years ?? words.years, dates: paper?.dates.reported || paper?.dates.happened ? paper.dates : words.dates, answers: join("answers"), evidence: join("evidence") };
+}
 function questions() {
+  const known = found();
   const points = pointsFor(state.person, factList()).map((p) => ({ ...p, group: "evidence", options: ["yes", "no", "unsure"] }));
   const steps = STEPS[state.person].map((s) => ({ ...s, group: "answers", options: s.yesNo ? ["yes", "no", "unsure"] : ["yes", "late", "no", "unsure"] }));
   return [...points, ...steps].map((q) => {
-    const read = state.paper?.[q.group][q.id];
-    return { ...q, key: `${q.group}.${q.id}`, line: read?.line, answer: state.given[`${q.group}.${q.id}`] ?? read?.answer ?? "skip" };
+    const read = known[q.group][q.id];
+    return { ...q, key: `${q.group}.${q.id}`, line: read?.line, from: read?.from, answer: state.given[`${q.group}.${q.id}`] ?? read?.answer ?? "skip" };
   });
 }
 function getCase() {
@@ -207,19 +217,26 @@ const answerButtons = (q, choose) => make("div", { className: "pick" }, ...q.opt
 function showCase() {
   const { paper } = state;
   const result = examine();
-  const { story, points } = summarise({ ...paper, person: state.person });
+  const { story, points } = summarise({
+    ...found(), person: state.person, facts: factList().map((id) => ({ id })), source: paper ? "This paper reports" : "You told us about",
+  });
   $("inShort").textContent = story;
   $("points").replaceChildren(...points.map((p) => make("li", { textContent: p })));
-  $("sumNote").textContent = `${state.invented ? "This is an invented case. " : ""}Made only from the paper. We leave out names and details of the incident.`;
+  $("sumNote").textContent = `${state.invented ? "This is an invented case. " : ""}Made only from ${paper ? (state.story.trim() ? "the paper and your words" : "the paper") : "your words"}. We leave out names and details of the incident.`;
   const tile = (n, text, tone) => make("div", {}, make("b", { className: tone, textContent: n }), text);
   $("tally").replaceChildren(
-    tile(result.gaps.length + result.missing.length, "to fix", "weak"),
+    tile(result.gaps.length + result.missing.length, result.gaps.length + result.missing.length === 1 ? "gap to fix" : "gaps to fix", "weak"),
     tile(result.strengths.length, result.strengths.length === 1 ? "strength" : "strengths", "good"),
-    tile(result.unknown.length, "not in the paper", "find"));
-  $("more").hidden = !result.unknown.length;
-  $("more").textContent = "Add what you know";
-  const found = questions().filter((q) => q.line).length;
-  $("check").textContent = `Check the ${count(found, "answer")} we found`;
+    tile(result.unknown.length, "not known yet", "find"));
+  $("more").textContent = state.story.trim() ? "Change what happened" : "Tell what happened";
+  const read = questions().filter((q) => q.line).length;
+  $("check").hidden = !read;
+  $("check").textContent = `Check the ${count(read, "answer")} we found`;
+  $("questions").hidden = !result.unknown.length;
+  $("questions").textContent = `Answer ${count(result.unknown.length, "question")}`;
+  // With no paper there is little to compare yet, so the questions come first.
+  $("questions").className = paper ? "text" : "go";
+  $("compare").className = paper ? "go" : "";
   go("case");
 }
 function drawFacts(target, title) {
@@ -236,7 +253,7 @@ function showCheck() {
   $("checks").replaceChildren(...questions().filter((q) => q.line).map((q) => {
     const now = make("small", { textContent: WORDS[q.answer] ?? "Skipped" });
     const body = make("div", { className: "in2" });
-    const draw = (answer) => body.replaceChildren(make("p", { className: "from", textContent: `From the paper: “${q.line.length > 260 ? `${q.line.slice(0, 260)}…` : q.line}”` }),
+    const draw = (answer) => body.replaceChildren(make("p", { className: "from", textContent: `From ${q.from}: “${q.line.length > 260 ? `${q.line.slice(0, 260)}…` : q.line}”` }),
       answerButtons({ ...q, answer }, (value) => { state.given[q.key] = value; now.textContent = WORDS[value]; draw(value); drawFacts($("checkFacts"), "What happened"); }));
     draw(q.answer);
     return make("details", { className: "card" }, make("summary", {}, q.question, now), body);
@@ -245,9 +262,17 @@ function showCheck() {
   go("check");
 }
 
+// ---- telling what happened, with or without a paper
+function askStory() {
+  $("storyHelp").textContent = `${state.paper ? "Add what the paper leaves out." : "This is how we find similar cases."} A few plain words are enough. Leave out names, and don't describe the abuse.`;
+  $("story").value = state.story;
+  drawFacts($("storyFacts"), "What we picked out");
+  go("story");
+}
+
 // ---- one question at a time
-function startQuestions(all = false) {
-  state.queue = questions().filter((q) => all || q.answer === "skip").map((q) => q.key);
+function startQuestions() {
+  state.queue = questions().filter((q) => q.answer === "skip").map((q) => q.key);
   state.at = 0;
   if (state.queue.length) { drawAsk(); go("ask"); } else showResult();
 }
@@ -261,7 +286,7 @@ function drawAsk() {
 }
 function moveAsk(by) {
   state.at += by;
-  if (state.at < 0) { if (state.paper) showCase(); else go("story"); return; }
+  if (state.at < 0) { showCase(); return; }
   if (state.at >= state.queue.length) { showResult(); return; }
   drawAsk();
   $("askCount").focus({ preventScroll: true });
@@ -274,14 +299,17 @@ const SIDE = { helped: "This helped a case succeed", hurt: "This is one reason a
 const TAG = { missing: "Missing", late: "Late", "find out": "Find out", gap: "Gap" };
 const TONE = { missing: "missing", late: "late", "find out": "find", gap: "weak" };
 const plainFact = (id) => FACTS.find((f) => f.id === id).label.toLowerCase();
-const alike = (c) => (c.shared.length ? `Like this case: ${c.shared.map(plainFact).join("; ")}.` : "Same point, but different facts.");
+const alike = (c) => (c.shared.length ? `Same as yours: ${c.shared.map(plainFact).join("; ")}.` : "Same point, but different facts.");
+const versus = (theirs, ours) => make("div", { className: "versus" }, make("div", {}, make("b", { textContent: "In that case" }), theirs), make("div", { className: "ours" }, make("b", { textContent: "In your case" }), ours));
+const standing = (id) => { const q = questions().find((x) => x.group === "evidence" && x.id === id); const days = id === "delay" && found().dates.days;
+  return q ? `${days ? `It was reported ${count(days, "day")} later. ` : ""}${q.yours[q.answer] ?? "Not known yet."}` : null; };
 const title = (c) => `${c.name} (${c.date.slice(0, 4)})`;
 const link = (c) => make("a", { href: c.link, target: "_blank", rel: "noopener noreferrer", textContent: c.search ? "Find the judgment" : "Read the judgment" });
 const words = (c, quote) => make("details", {}, make("summary", { textContent: "The court's words" }), make("blockquote", { textContent: `“${quote}”` }),
   make("p", { className: "soft", textContent: `${c.insc}, ${c.scr}${c.para ? `, para ${c.para}` : ""}, ${day(c.date)}` }));
-const next = (x) => make("div", { className: "say" }, make("strong", { textContent: family ? "You can say or do: " : "Next: " }), family ? x.family : x.pro);
-const drawLesson = (c) => make("div", { className: "case" }, make("span", { className: `tag ${c.factor.side === "hurt" ? "hurt" : "survived"}`, textContent: SIDE[c.factor.side] }),
-  make("h4", { textContent: title(c) }), make("p", { textContent: c.factor.text }), make("p", {}, link(c)), words(c, c.factor.quote));
+const next = (x, label = "Fix it: ") => make("div", { className: "say" }, make("strong", { textContent: family ? "You can say or do: " : label }), family ? x.family : x.pro);
+const drawLesson = (ours) => (c) => make("div", { className: "case" }, make("span", { className: `tag ${c.factor.side === "hurt" ? "hurt" : "survived"}`, textContent: SIDE[c.factor.side] }),
+  make("h4", { textContent: title(c) }), versus(c.factor.text, ours), make("p", { className: "soft", textContent: alike(c) }), make("p", {}, link(c)), words(c, c.factor.quote));
 const drawRule = (c) => make("div", { className: "case" }, make("span", { className: `tag ${c.effect}`, textContent: EFFECT[c.effect] }),
   make("h4", { textContent: title(c) }), make("p", { textContent: c.decided }), ...(c.note ? [make("p", { className: "soft", textContent: c.note })] : []), make("p", {}, link(c)), words(c, c.quote));
 const card = (tone, tag, name, small, ...body) => make("details", { className: "card" },
@@ -293,11 +321,11 @@ function withCases(cases, draw, none) {
 }
 const noCase = "We have not checked a past case on this yet.";
 const drawPoint = (p) => (p.status
-  ? card(TONE[p.status], TAG[p.status], p.title, p.why, next(p), ...withCases(p.cases, drawLesson, noCase))
-  : card("good", "Strength", p.good === "no" ? "No old dispute" : p.title, p.why, ...withCases(p.cases, drawLesson, noCase)));
+  ? card(TONE[p.status], TAG[p.status], p.title, p.why, next(p), ...withCases(p.cases, drawLesson(standing(p.id)), noCase))
+  : card("good", "Strength", p.good === "no" ? "No old dispute" : p.title, p.why, ...(p.good === "no" ? [] : [next(p, "Use it: ")]), ...withCases(p.cases, drawLesson(standing(p.id)), noCase)));
 const drawStep = (s) => card(TONE[s.status], TAG[s.status], s.title, s.why, next(s), make("p", { className: "soft", textContent: `Law: ${s.law}` }), ...withCases(s.cases, drawRule, noCase));
 const drawCase = (c) => card(c.effect, RESULT[c.result], title(c), alike(c), make("p", { textContent: c.problem }), make("p", { textContent: c.decided }),
-  make("ul", { className: "points" }, ...c.factors.map((f) => make("li", { textContent: f.text }))), make("p", {}, link(c)), words(c, c.quote));
+  ...c.factors.flatMap((f) => { const ours = standing(f.on); return ours ? [versus(f.text, ours)] : []; }), make("p", {}, link(c)), words(c, c.quote));
 function drawWider(c) {
   const href = `https://indiankanoon.org/search/?formInput=${encodeURIComponent(`${c.name.replace(" v. ", " ")} ${c.date.slice(0, 4)} doctypes: supremecourt`)}`;
   return make("li", {}, make("a", { href, target: "_blank", rel: "noopener noreferrer", textContent: c.name }), ` (${c.date.slice(0, 4)}). ${c.result === "failed" ? "Seems to have failed." : "Seems to have succeeded."}`);
@@ -311,12 +339,14 @@ function showResult(tab = "fix") {
   const firstFew = (cards) => (cards.length > 5 ? [...cards.slice(0, 4), make("details", {}, make("summary", { textContent: `See ${cards.length - 4} more` }), ...cards.slice(4))] : cards);
   const similar = [...failed.slice(0, 2), ...succeeded.slice(0, 2)].map(drawCase);
   const others = [...failed.slice(2), ...succeeded.slice(2)].map(drawCase);
+  const say = (text) => make("p", { className: "soft", textContent: text });
   const ask = make("button", { className: "go", type: "button", textContent: "Answer these" });
   ask.addEventListener("click", () => startQuestions());
   const parts = {
-    fix: ["To fix", fix.length, some(firstFew(fix), "Nothing to fix in the answers so far.")],
-    strong: ["Strong", strengths.length, some(strengths.map(drawPoint), "No strengths in the answers so far. Add what you know.")],
+    fix: ["Gaps", fix.length, [say("What went wrong when similar cases failed, and where yours stands. A gap does not mean the case is lost."), ...some(firstFew(fix), "No gaps in the answers so far.")]],
+    strong: ["Strengths", strengths.length, [say("What helped similar cases succeed, and is in yours too."), ...some(strengths.map(drawPoint), "No strengths in the answers so far. Add what you know.")]],
     cases: ["Similar", similar.length + others.length, [
+      ...(similar.length ? [say("The closest cases first. A similar case does not mean the same result.")] : []),
       ...some(similar, "Add what happened to see similar cases."),
       ...(others.length ? [make("details", {}, make("summary", { textContent: `See ${others.length} more` }), ...others)] : []),
       ...(wider.length ? [make("details", { className: "card" }, make("summary", {}, `${count(wider.length, "more case")} matched by computer`, make("small", { textContent: "Nobody has read these for you. They may be wrong." })),
@@ -342,9 +372,7 @@ function showResult(tab = "fix") {
     panel.setAttribute("aria-labelledby", `tab-${id}`);
     return panel;
   }));
-  $("resultStep").hidden = !state.paper;
-  $("lead").textContent = "Tap a line to open it. A gap does not mean the case is lost.";
-  $("copied").textContent = "";
+    $("copied").textContent = "";
   openTab(tab);
   go("result");
 }
@@ -416,19 +444,20 @@ $("example").addEventListener("click", () => { clearAll(); usePaper(EXAMPLE, tru
 $("noPaper").addEventListener("click", () => { clearAll(); go("who"); });
 for (const b of document.querySelectorAll("[data-person]")) b.addEventListener("click", () => {
   state.person = b.dataset.person;
-  if (state.paper) showCase(); else { drawFacts($("storyFacts"), "What we picked out"); go("story"); }
+  if (state.paper) showCase(); else askStory();
 });
 for (const b of document.querySelectorAll("[data-go]")) b.addEventListener("click", () => (b.dataset.go === "case" ? showCase() : go(b.dataset.go)));
 $("story").addEventListener("input", () => { state.story = $("story").value; drawFacts($("storyFacts"), "What we picked out"); });
-$("storyNext").addEventListener("click", () => startQuestions(true));
-$("storyBack").addEventListener("click", () => go("who"));
+$("storyNext").addEventListener("click", () => (state.paper || state.story.trim() || factList().length ? showCase() : startQuestions()));
+$("storyBack").addEventListener("click", () => (state.paper ? showCase() : go("who")));
 $("compare").addEventListener("click", () => showResult());
-$("more").addEventListener("click", () => startQuestions());
+$("more").addEventListener("click", askStory);
+$("questions").addEventListener("click", () => startQuestions());
 $("check").addEventListener("click", showCheck);
 $("askBack").addEventListener("click", () => moveAsk(-1));
 $("askSkip").addEventListener("click", () => moveAsk(1));
 $("askDone").addEventListener("click", () => showResult());
-$("change").addEventListener("click", () => (state.paper ? showCase() : go("story")));
+$("change").addEventListener("click", showCase);
 $("copy").addEventListener("click", () => copy(asText(), "Copied. Your paper and words are not in it."));
 $("irys").addEventListener("click", () => copy(JSON.stringify(getCase(), null, 2), "Copied. Save it as answers.json, then run: casegap save answers.json"));
 $("family").addEventListener("click", () => { family = !family; $("family").textContent = family ? "Use words for a lawyer or NGO" : "Use simple words for a family"; showResult(); });
