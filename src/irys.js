@@ -12,7 +12,7 @@ const server = join(dirname(manifest), Object.values(require(manifest).bin)[0]);
 const mark = (stepId) => `[casegap:${stepId}]`;
 
 export async function withIrys(projectDir, work) {
-  const client = new Client({ name: "casegap", version: "0.6.0" });
+  const client = new Client({ name: "casegap", version: "0.7.0" });
   await client.connect(
     new StdioClientTransport({
       command: process.execPath,

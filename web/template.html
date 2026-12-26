@@ -145,7 +145,7 @@ footer{margin:44px 0 28px;padding-top:16px;border-top:1px solid var(--line);font
 <details><summary>About and limits</summary>
 <p>A similar case does not mean the same result, and we never guess your chances. Check the law and each judgment before relying on them.</p>
 <p>Word rules read your paper and words here in the browser. No AI is used and nothing is sent. The rules can miss things, and we tested them on invented papers only. Everything disappears when you close the page.</p>
-<p>The reasons come from <span id="count"></span> Supreme Court judgments. An AI read the key parts of each one, and every quote was checked against the court's published text. They were not chosen by a full search, so other important cases exist. <span id="widecount"></span> more were matched by word rules only, and we mark them. Many judgments use the older law (CrPC, IPC), which BNSS and BNS replaced on 1 July 2024.</p>
+<p>The comparison and the legal steps use <span id="count"></span> Supreme Court judgments. An AI read the key parts of each one, and a script checked every quote against the court's published text. No lawyer has checked the summaries. Some older judgments use words about women that courts should not use today. They were not chosen by a full search, so other important cases exist. <span id="widecount"></span> more were matched by word rules only, and we mark them. Many judgments use the older law (CrPC, IPC), which BNSS and BNS replaced on 1 July 2024.</p>
 <p>Judgment text: <a href="https://registry.opendata.aws/indian-supreme-court-judgments/">Indian Supreme Court Judgments</a> open data, CC BY 4.0. PDF reading: <a href="https://mozilla.github.io/pdf.js/">PDF.js</a>, Apache 2.0. Built with AI help.</p></details>
 </footer>
 </main>
@@ -351,7 +351,7 @@ function showResult(tab = "fix") {
     fix: ["Gaps", fix.length, [say(`${lostBefore ? "" : "What went wrong when similar cases failed, and where yours stands. "}A gap does not mean the case is lost.`), ...some(firstFew(fix), "No gaps in the answers so far.")]],
     strong: ["Strengths", strengths.length, [say("What helped similar cases succeed, and is in yours too."), ...some(strengths.map(drawPoint), "No strengths in the answers so far. Add what you know.")]],
     cases: ["Similar", similar.length + others.length, [
-      ...(similar.length ? [say("The closest cases first. A similar case does not mean the same result.")] : []),
+      ...(similar.length ? [say("The closest cases first. A similar case does not mean the same result. Some judgments print names, so please never repeat them.")] : []),
       ...some(similar, "Add what happened to see similar cases."),
       ...(others.length ? [make("details", {}, make("summary", { textContent: `See ${others.length} more` }), ...others)] : []),
       ...(wider.length ? [make("details", { className: "card" }, make("summary", {}, `${count(wider.length, "more case")} matched by computer`, make("small", { textContent: "Nobody has read these for you. They may be wrong." })),

@@ -4,7 +4,7 @@
 
 No lawyer can remember every past case. Upload the FIR and tell CaseGap what happened. It finds similar Supreme Court cases, why they failed or succeeded, and what that means for yours.
 
-It is for lawyers, families and NGOs in India, in the first days of a case about sexual violence against a child or a woman. It compares with 34 Supreme Court cases so far, not every past case.
+It is for lawyers, families and NGOs in India, in the first days of a case about sexual violence against a child or a woman. It compares with 99 Supreme Court cases so far, not every past case.
 
 - **Gaps:** what was missed when similar cases failed, and where your case stands on the same point.
 - **Strengths:** what helped similar cases succeed, and is in your case too.
@@ -37,9 +37,9 @@ node bin/casegap.js close <blackboard> medical "Report dated 3 May, page 2"
 
 ## Where the judgments come from
 
-The 45 judgments in `src/cases.js` come from the [Indian Supreme Court Judgments](https://registry.opendata.aws/indian-supreme-court-judgments/) open dataset (CC BY 4.0), managed by Dattam Labs, accessed on 26 December 2026. Claude, an AI, read the headnote and key parts of each one and wrote the summaries. 34 of them are used for comparison. `npm run verify:quotes` downloads each judgment again and checks that all 112 quotes appear in it. It needs Python 3 and `pdftotext`.
+The 110 judgments in `src/cases.js` come from the [Indian Supreme Court Judgments](https://registry.opendata.aws/indian-supreme-court-judgments/) open dataset (CC BY 4.0), managed by Dattam Labs, accessed on 26 and 27 December 2026. Claude, an AI, read the headnote and key parts of each one and wrote the summaries. 99 of them are used for comparison. `npm run verify:quotes` downloads each judgment again and checks that all 315 quotes appear in it. It needs Python 3 and `pdftotext`.
 
-A second list, `src/wider.js`, has 52 more cases that `scripts/build-wider.py` matched with word rules. Nobody has read them, so the page labels them and gives no reasons for them. On the 34 cases that were read, the rule for the result was right in 25, unclear in 9 and wrong in none. Unclear cases are left out of the list.
+A second list, `src/wider.js`, has 27 more cases that `scripts/build-wider.py` matched with word rules. Nobody has read them, so the page labels them and gives no reasons for them. On the 99 comparison cases that were read, the rule for the result was right in 80, unclear in 18 and wrong in 1. Unclear cases are left out of the list, but a label in it can still be wrong.
 
 The tool never asks an AI for a case at run time, so it can't make up a citation.
 
@@ -54,7 +54,8 @@ Other projects, such as NyayaCheck and Praman, check citations that are already 
 - The sections of law were read on public websites, not in the official Gazette.
 - It can't read scans, photos, or papers in Hindi and other languages yet. We tested it on invented papers only, so real FIRs may use words it misses.
 - It is in English. The story box also knows a few Hindi words in Roman letters. It matches words, so it can miss facts or get them wrong.
-- Links go to the court's site where we found one, and otherwise to Indian Kanoon or Verdictum. A few open a search, because we did not find a direct link.
+- Links go to the court's site where we found one, and otherwise to Indian Kanoon or Verdictum. 69 open a search, because we did not find a direct link.
+- Some judgments print the names of the people harmed. Please never repeat them. Some older ones also use words about women that courts should not use today.
 
 ## Code
 

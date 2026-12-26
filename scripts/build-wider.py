@@ -79,6 +79,8 @@ def main():
                 for fact in RULES:
                     checks[f"{fact}: rule {'yes' if fact in facts_in(text) else 'no'}, by hand {'yes' if fact in read[path]['facts'] else 'no'}"] += 1
             continue
+        if len(re.findall(r"APPELLATE JURISDICTION", text, re.I)) > 1:
+            continue  # two judgments in one file, so the rules could read the wrong one
         hits = len(re.findall(r"POCSO|prosecutrix|\brape|376", text, re.I))
         if hits < 15 or hits / len(text) * 10000 < 4 or not re.search(r"convict|acquit", text[:6000], re.I):
             continue
