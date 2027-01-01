@@ -19,6 +19,10 @@ It never gives a chance of winning. A similar case does not mean the same result
 
 With Irys, each gap is saved to the shared blackboard as a critical open item. Irys then reports the work as unfinished until every gap is closed with a note of what shows it was fixed. An AI agent on the same case can't skip over a gap.
 
+## Demo
+
+https://github.com/user-attachments/assets/e59a33dd-cf0e-4637-ac3b-668c7a8f81f1
+
 ## Try it
 
 Open `index.html` in a browser and choose **Try it with an invented FIR**.
@@ -73,6 +77,7 @@ Other projects, such as NyayaCheck and Praman, check citations that are already 
 | `src/compare.js` | compares the case with past ones |
 | `src/irys.js` | saves, checks and closes gaps on an Irys blackboard |
 | `web/template.html` | the page; `npm run build:web` turns it into `index.html` |
+
 
 Run the tests with `npm test`. They include the real Irys Blackboard server.
 
